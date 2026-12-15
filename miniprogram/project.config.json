@@ -1,0 +1,39 @@
+{
+    "description": "微信群活动管理小程序（迁移自 H5）",
+    "packOptions": {
+        "ignore": [
+            {
+                "value": "config.local.js",
+                "type": "file"
+            }
+        ],
+        "include": []
+    },
+    "setting": {
+        "bundle": false,
+        "userConfirmedBundleSwitch": false,
+        "urlCheck": false,
+        "scopeDataCheck": false,
+        "coverView": true,
+        "es6": true,
+        "postcss": true,
+        "compileHotReLoad": true,
+        "minified": true,
+        "enhance": true,
+        "showShadowRootInWxmlPanel": true,
+        "babelSetting": {
+            "ignore": [],
+            "disablePlugins": [],
+            "outputPath": ""
+        }
+    },
+    "compileType": "miniprogram",
+    "libVersion": "3.18.2",
+    "appid": "wx7d4f95ba910e0ad6",
+    "projectname": "wechat-activity-manager-miniprogram",
+    "condition": {},
+    "editorSetting": {
+        "tabIndent": "insertSpaces",
+        "tabSize": 4
+    }
+}

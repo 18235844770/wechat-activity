@@ -1,0 +1,13 @@
+<view class="page-shell">
+<view class="panel" wx:if="{{!isAdmin}}">
+  <text class="eyebrow">管理员</text>
+  <input class="input-field" password placeholder="管理员密码" value="{{password}}" bindinput="onPassword" />
+  <button class="btn-primary" bindtap="login" loading="{{loading}}">登录</button>
+</view>
+
+<view class="panel" wx:else>
+  <text class="ok">已登录管理员</text>
+  <text class="hint">菜单与运势指定配置仍在 H5 后台完整可用，小程序后续版本可补齐。</text>
+  <button class="btn-ghost" bindtap="logout">退出登录</button>
+</view>
+</view>

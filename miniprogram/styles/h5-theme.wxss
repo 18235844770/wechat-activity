@@ -1,0 +1,266 @@
+/** 对齐根目录 styles.css 的 H5 新粗野主义主题 */
+page {
+  --bg: #fff7dd;
+  --surface: #fffdf6;
+  --surface-soft: #fff1f6;
+  --ink: #2b2530;
+  --muted: #7d6f7a;
+  --line: #2b2530;
+  --mint: #7bdcb5;
+  --mint-dark: #21845c;
+  --pink: #ff8fbd;
+  --pink-soft: #ffe1ee;
+  --yellow: #ffd761;
+  --shadow: 14rpx 14rpx 0 rgba(43, 37, 48, 0.16);
+
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff7dd 0%, #fff1f6 58%, #ecfbff 100%);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.page-shell {
+  padding: 0 28rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 24rpx;
+  color: var(--mint-dark);
+  font-weight: 700;
+}
+
+.panel {
+  background: var(--surface);
+  border: 6rpx solid var(--line);
+  border-radius: 44rpx;
+  padding: 28rpx 32rpx;
+  margin: 20rpx 0;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+  gap: 16rpx;
+}
+
+.panel-head .title {
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.panel-head .subtle {
+  font-size: 22rpx;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.mini-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 16rpx;
+  background: #fff9e9;
+  border: 4rpx solid var(--line);
+  border-radius: 28rpx;
+}
+
+.mini-stat-row .rank-no {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-weight: 900;
+  background: var(--yellow);
+  border: 4rpx solid var(--line);
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.mini-stat-row .name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.mini-stat-row .value {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.chip,
+.tag {
+  display: inline-block;
+  background: var(--pink-soft);
+  border: 4rpx solid var(--line);
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.btn-primary,
+button.btn-primary {
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border: 6rpx solid var(--line) !important;
+  border-radius: 999rpx !important;
+  font-weight: 800 !important;
+  box-shadow: 8rpx 8rpx 0 rgba(43, 37, 48, 0.16);
+}
+
+.btn-secondary,
+button.btn-secondary {
+  background: var(--mint) !important;
+  color: var(--ink) !important;
+  border: 6rpx solid var(--line) !important;
+  border-radius: 999rpx !important;
+  font-weight: 800 !important;
+  box-shadow: 8rpx 8rpx 0 rgba(43, 37, 48, 0.16);
+}
+
+.btn-ghost,
+button.btn-ghost {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 6rpx solid var(--line) !important;
+  border-radius: 999rpx !important;
+  font-weight: 700 !important;
+}
+
+.filter {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin: 0 8rpx 8rpx 0;
+  border-radius: 999rpx;
+  border: 4rpx solid var(--line);
+  background: var(--surface);
+  font-size: 24rpx;
+  font-weight: 700;
+  box-shadow: 4rpx 4rpx 0 rgba(43, 37, 48, 0.12);
+}
+
+.filter.active {
+  background: var(--yellow);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  border: 4rpx solid var(--line);
+  font-size: 22rpx;
+  font-weight: 800;
+  background: #e8dfd6;
+}
+
+.badge.open {
+  background: #e4fff1;
+}
+
+.badge.full {
+  background: #fff3bd;
+}
+
+.badge.expired {
+  background: #e0e0e0;
+}
+
+.input,
+.input-field {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20rpx 24rpx;
+  background: var(--surface);
+  border: 4rpx solid var(--line);
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.textarea-field {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 280rpx;
+  padding: 20rpx 24rpx;
+  background: #fff9e9;
+  border: 4rpx solid var(--line);
+  border-radius: 24rpx;
+}
+
+.empty,
+.loading-tip {
+  color: var(--muted);
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+}
+
+.progress {
+  height: 16rpx;
+  background: #fff3a9;
+  border: 4rpx solid var(--line);
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin: 16rpx 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--yellow));
+  border-radius: 999rpx;
+}
+
+.pigeon-box {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #fff3a9;
+  border: 4rpx dashed var(--line);
+  border-radius: 28rpx;
+  font-size: 24rpx;
+}
+
+.member-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  border: 4rpx solid var(--line);
+  background: linear-gradient(135deg, #fff0a8, #ffd8eb 56%, #d6f4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.fortune-draw-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #ffb8d5, #ffd761);
+  border: 6rpx solid var(--line);
+  border-radius: 32rpx;
+  font-weight: 900;
+  box-shadow: var(--shadow);
+}
+
+.fortune-ticket {
+  margin-top: 20rpx;
+  padding: 28rpx;
+  background: #fff3e0;
+  border: 4rpx dashed #c9a66b;
+  border-radius: 28rpx;
+}

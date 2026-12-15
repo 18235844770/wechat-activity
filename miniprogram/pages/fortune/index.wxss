@@ -1,0 +1,127 @@
+.fortune-heading {
+  padding: 8rpx 0 4rpx;
+}
+
+.fortune-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 900;
+  margin-top: 8rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-weight: 700;
+}
+
+.picker {
+  margin-bottom: 20rpx;
+}
+
+.gacha-scene {
+  position: relative;
+  margin: 12rpx 0 8rpx;
+  padding: 16rpx;
+  background: linear-gradient(180deg, #fff9e9, #ffe8f5);
+  border: 6rpx solid var(--line);
+  border-radius: 32rpx;
+  overflow: hidden;
+}
+
+.gacha-img {
+  width: 100%;
+  display: block;
+}
+
+.gacha-star {
+  position: absolute;
+  font-size: 36rpx;
+  color: var(--pink);
+  z-index: 2;
+}
+
+.star-one {
+  top: 16rpx;
+  left: 24rpx;
+}
+
+.star-two {
+  top: 40rpx;
+  right: 32rpx;
+}
+
+.star-three {
+  bottom: 24rpx;
+  left: 48rpx;
+}
+
+.gacha-scene.drawing .gacha-img {
+  animation: shake 0.18s linear infinite;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6rpx); }
+  50% { transform: translateX(6rpx); }
+  75% { transform: translateX(-4rpx); }
+  100% { transform: translateX(0); }
+}
+
+.rule {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.guardian-img {
+  width: 280rpx;
+  height: 280rpx;
+  display: block;
+  margin: 0 auto 16rpx;
+  border: 4rpx solid var(--line);
+  border-radius: 24rpx;
+}
+
+.guardian-name {
+  display: block;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.guardian-desc {
+  display: block;
+  margin: 12rpx 0 24rpx;
+  font-size: 26rpx;
+  color: var(--muted);
+  text-align: center;
+}
+
+.fortune-ticket .en {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.mystic-row {
+  flex-wrap: wrap;
+}
+
+.mystic-row .value {
+  font-size: 22rpx;
+}
+
+.mystic-block {
+  margin-bottom: 12rpx;
+}
+
+.mystic-lucky {
+  display: block;
+  font-size: 22rpx;
+  color: var(--muted);
+  padding: 0 20rpx 16rpx;
+  margin-top: -8rpx;
+}

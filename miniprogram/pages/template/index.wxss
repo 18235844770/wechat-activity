@@ -1,0 +1,6 @@
+.opt {
+  display: block;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+}

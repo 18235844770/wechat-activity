@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/dashboard/index",
+    "pages/activities/index",
+    "pages/fortune/index",
+    "pages/members/index",
+    "pages/activity-detail/index",
+    "pages/member-edit/index",
+    "pages/template/index",
+    "pages/admin/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "不择手段活动管理",
+    "navigationBarBackgroundColor": "#92e2c4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff7dd"
+  },
+  "tabBar": {
+    "color": "#7d6f7a",
+    "selectedColor": "#ff8fbd",
+    "backgroundColor": "#fffdf6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "统计",
+        "iconPath": "assets/tab/stat.png",
+        "selectedIconPath": "assets/tab/stat-active.png"
+      },
+      {
+        "pagePath": "pages/activities/index",
+        "text": "活动",
+        "iconPath": "assets/tab/act.png",
+        "selectedIconPath": "assets/tab/act-active.png"
+      },
+      {
+        "pagePath": "pages/fortune/index",
+        "text": "运势",
+        "iconPath": "assets/tab/fortune.png",
+        "selectedIconPath": "assets/tab/fortune-active.png"
+      },
+      {
+        "pagePath": "pages/members/index",
+        "text": "群友",
+        "iconPath": "assets/tab/member.png",
+        "selectedIconPath": "assets/tab/member-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

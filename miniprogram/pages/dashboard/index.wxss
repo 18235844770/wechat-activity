@@ -1,0 +1,23 @@
+.focus-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 900;
+  margin-top: 12rpx;
+}
+
+.dashboard-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.panel.half {
+  flex: 1 1 42%;
+  min-width: 300rpx;
+  margin: 0;
+}
+
+.admin-entry {
+  text-align: center;
+  padding: 24rpx 0 64rpx;
+}

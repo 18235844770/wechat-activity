@@ -1,0 +1,64 @@
+<view class="page-shell">
+<view class="focus panel" wx:if="{{!loading}}">
+  <text class="eyebrow">近期活动</text>
+  <text class="focus-title">{{todayFocus}}</text>
+</view>
+
+<view class="panel" wx:if="{{pigeonRanking.length}}">
+  <view class="panel-head">
+    <text class="title">🕊️ 鸽子排行榜</text>
+    <text class="subtle">报名未到场</text>
+  </view>
+  <block wx:for="{{pigeonRanking}}" wx:key="memberId">
+    <view class="mini-stat-row">
+      <text class="rank-no">{{item.rank}}</text>
+      <text class="name">{{item.name}}</text>
+      <text class="value">{{item.value}}</text>
+    </view>
+  </block>
+</view>
+
+<view class="dashboard-grid" wx:if="{{mbtiStats.length || zodiacStats.length}}">
+  <view class="panel half" wx:if="{{mbtiStats.length}}">
+    <view class="panel-head">
+      <text class="title">🧩 MBTI</text>
+    </view>
+    <view class="mini-stat-row" wx:for="{{mbtiStats}}" wx:key="label">
+      <text class="rank-no">{{item.rank}}</text>
+      <text class="name">{{item.label}}</text>
+      <text class="value">{{item.count}} 人</text>
+    </view>
+  </view>
+  <view class="panel half" wx:if="{{zodiacStats.length}}">
+    <view class="panel-head">
+      <text class="title">🔮 星座</text>
+    </view>
+    <view class="mini-stat-row" wx:for="{{zodiacStats}}" wx:key="label">
+      <text class="rank-no">{{item.rank}}</text>
+      <text class="name">{{item.label}}</text>
+      <text class="value">{{item.count}} 人</text>
+    </view>
+  </view>
+</view>
+
+<view class="panel" wx:if="{{attendedMembers.length}}">
+  <view class="panel-head">
+    <text class="title">参加过活动的群友</text>
+    <text class="subtle">{{attendedMemberCount}} 人</text>
+  </view>
+  <view class="chip-cloud">
+    <text class="chip" wx:for="{{attendedMembers}}" wx:key="memberId">{{item.name}}</text>
+  </view>
+</view>
+
+<view class="admin-entry">
+  <button class="btn-ghost" size="mini" bindtap="goAdmin">后台管理</button>
+</view>
+
+<view class="loading-tip" wx:if="{{loading}}">正在同步群数据…</view>
+
+<view class="panel" wx:if="{{!loading && !hasAnySection}}">
+  <text class="empty">数据已加载。若榜单为空，说明当前还没有对应统计记录。</text>
+  <text class="focus-title">{{todayFocus}}</text>
+</view>
+</view>

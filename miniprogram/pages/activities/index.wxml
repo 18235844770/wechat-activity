@@ -1,0 +1,26 @@
+<view class="page-shell">
+<view class="filters">
+  <text
+    class="filter {{filter === item.key ? 'active' : ''}}"
+    wx:for="{{filterOptions}}"
+    wx:key="key"
+    data-key="{{item.key}}"
+    bindtap="onFilter"
+  >{{item.label}}</text>
+</view>
+
+<block wx:for="{{activities}}" wx:key="id">
+  <view class="panel activity-card" bindtap="openDetail" data-id="{{item.id}}">
+    <view class="card-head">
+      <text class="title">{{item.title}}</text>
+      <text class="badge {{item.status}}">{{item.statusLabel}}</text>
+    </view>
+    <text class="meta">{{item.dateText}} · {{item.location}}</text>
+    <text class="meta">报名 {{item.joined}}/{{item.capacity}} · 到场 {{item.attended}} · 鸽子 {{item.pigeons}}</text>
+    <text class="meta subtle">发起人：{{item.ownerName}}</text>
+  </view>
+</block>
+
+<view class="empty" wx:if="{{!loading && !activities.length}}">没有符合条件的活动</view>
+<view class="loading-tip" wx:if="{{loading}}">加载中…</view>
+</view>

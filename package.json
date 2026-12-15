@@ -1,0 +1,10 @@
+{
+  "name": "wechat-activity-manager",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test:load": "node load-test.js",
+    "mark:participated": "node mark-all-participated.js"
+  }
+}

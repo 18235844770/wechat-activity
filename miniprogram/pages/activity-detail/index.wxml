@@ -1,0 +1,18 @@
+<view class="page-shell" wx:if="{{activity}}">
+<view class="panel">
+  <text class="title">{{activity.title}}</text>
+  <text class="badge {{activity.status}}">{{activity.statusLabel}}</text>
+  <text class="line">{{activity.dateText}}</text>
+  <text class="line">{{activity.location}}</text>
+  <text class="line">报名 {{activity.joined}}/{{activity.capacity}} · 到场 {{activity.attended}} · 鸽子 {{activity.pigeons}}</text>
+  <text class="line">发起人：{{activity.ownerName}}</text>
+  <text class="desc">{{activity.description || '暂无说明'}}</text>
+
+  <image class="qr" src="{{qrUrl}}" mode="widthFix" wx:if="{{qrUrl}}" show-menu-by-longpress />
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="toggleJoin" loading="{{saving}}">{{joinLabel}}</button>
+    <button class="btn-secondary" bindtap="goTemplate">生成群通知</button>
+  </view>
+</view>
+</view>

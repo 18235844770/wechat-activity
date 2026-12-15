@@ -1,0 +1,7 @@
+{
+  "apiBase": "/api",
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "stateTable": "app_state",
+  "stateId": "wechat-activity-manager"
+}

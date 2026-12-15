@@ -1,0 +1,36 @@
+@import "./styles/h5-theme.wxss";
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 16rpx;
+  background: #fff9e9;
+  border: 4rpx solid var(--line);
+  border-radius: 28rpx;
+}
+
+.rank-row .rank-no {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-weight: 900;
+  background: var(--yellow);
+  border: 4rpx solid var(--line);
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.rank-row .name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.rank-row .value {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}

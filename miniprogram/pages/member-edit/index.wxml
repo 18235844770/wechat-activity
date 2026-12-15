@@ -1,0 +1,14 @@
+<view class="page-shell">
+<view class="panel form">
+  <button class="avatar-btn" bindtap="chooseAvatar">
+    <image wx:if="{{avatarPreview}}" class="avatar" src="{{avatarPreview}}" mode="aspectFill" />
+    <view wx:else class="member-avatar placeholder">上传</view>
+  </button>
+  <input class="input-field" placeholder="昵称（必填）" value="{{name}}" bindinput="onName" />
+  <input class="input-field" placeholder="标签，逗号分隔" value="{{tags}}" bindinput="onTags" />
+  <input class="input-field" placeholder="MBTI" value="{{mbti}}" bindinput="onMbti" />
+  <input class="input-field" placeholder="星座" value="{{zodiac}}" bindinput="onZodiac" />
+  <textarea class="textarea-field" placeholder="备注" value="{{note}}" bindinput="onNote" />
+  <button class="btn-primary" bindtap="save" loading="{{saving}}">保存</button>
+</view>
+</view>

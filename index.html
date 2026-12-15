@@ -1,0 +1,857 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>不择手段活动管理</title>
+    <link rel="icon" href="favicon.svg?v=20260703-shared-105" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261214-remove-blue" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">群</div>
+          <div>
+            <h1>不择手段活动管理</h1>
+            <p>点子王、精力王、鸽子王一把抓</p>
+          </div>
+        </div>
+
+        <div class="mascot" aria-hidden="true">
+          <div class="mascot-face">
+            <span></span>
+            <span></span>
+          </div>
+          <strong>不择手段管家</strong>
+        </div>
+
+        <nav class="nav-list" aria-label="主要导航">
+          <button class="nav-item active" data-view="dashboard">统计</button>
+          <button class="nav-item" data-view="activities">活动</button>
+          <button class="nav-item" data-view="members">群友</button>
+          <button class="nav-item" data-view="lottery">抽奖</button>
+          <button class="nav-item" data-view="scoring">计分</button>
+          <button class="nav-item" data-view="foodWheel">干饭大转盘</button>
+          <button class="nav-item" data-view="groupCp">群CP</button>
+          <button class="nav-item" data-view="zongBattle">端午大比拼</button>
+          <button class="nav-item" data-view="templates">通知模板</button>
+          <button class="nav-item" data-view="fortune">当日运势</button>
+          <button class="nav-item" data-view="admin">后台管理</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>近期活动</span>
+          <strong id="todayFocus">加载中</strong>
+        </div>
+
+      </aside>
+
+      <main class="main">
+        <section class="weather-strip" aria-label="上海天气和时间">
+          <div>
+            <span id="weatherIcon">☁️</span>
+            <strong id="weatherText">上海天气加载中</strong>
+          </div>
+          <time id="dateTimeText">--</time>
+        </section>
+
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">不择手段</p>
+            <h2 id="pageTitle">统计</h2>
+          </div>
+          <div class="topbar-actions" id="activityTopActions">
+            <label class="search">
+              <span>搜索</span>
+              <input id="searchInput" type="search" placeholder="活动、地点、发起人、群友" />
+            </label>
+            <button class="primary-btn" id="newActivityBtn">新建活动</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <section class="panel stats-detail-grid" data-ranking-section="ownerRanking">
+            <div class="panel-head">
+              <h3><span class="panel-icon">🏆</span>群之栋梁排行榜</h3>
+              <span class="subtle">按发起次数排序</span>
+            </div>
+            <div class="ranking-list" id="ownerRanking"></div>
+          </section>
+
+          <div class="dashboard-grid stats-detail-grid">
+            <section class="panel" data-ranking-section="attendanceRanking">
+              <div class="panel-head">
+                <h3><span class="panel-icon">🎯</span>群友参与活动排行榜</h3>
+                <span class="subtle">按到场次数排序</span>
+              </div>
+              <div class="ranking-list" id="attendanceRanking"></div>
+            </section>
+
+            <section class="panel" data-ranking-section="pigeonRanking">
+              <div class="panel-head">
+                <h3><span class="panel-icon">🕊️</span>鸽子排行榜</h3>
+                <span class="subtle">报名未到场</span>
+              </div>
+              <div class="ranking-list" id="pigeonRanking"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid stats-detail-grid">
+            <section class="panel" data-ranking-section="mbtiRanking">
+              <div class="panel-head">
+                <h3><span class="panel-icon">🧩</span>MBTI 排行榜</h3>
+                <span class="subtle">按群友库统计</span>
+              </div>
+              <div class="mini-stat-list" id="mbtiStats"></div>
+            </section>
+
+            <section class="panel" data-ranking-section="zodiacRanking">
+              <div class="panel-head">
+                <h3><span class="panel-icon">🔮</span>星座排行榜</h3>
+                <span class="subtle">按群友库统计</span>
+              </div>
+              <div class="mini-stat-list" id="zodiacStats"></div>
+            </section>
+          </div>
+
+          <section class="panel stats-detail-grid" data-ranking-section="attendedMembers">
+            <div class="panel-head">
+              <h3>参加过活动的群友</h3>
+              <span class="subtle" id="attendedMemberCount">0 人</span>
+            </div>
+            <div class="member-cloud" id="attendedMembers"></div>
+          </section>
+        </section>
+
+        <section class="view" id="fortuneView">
+          <div class="fortune-page">
+            <section class="fortune-heading">
+              <p class="eyebrow">每日仅有一次相遇</p>
+              <h3>抽取今日守护兽</h3>
+              <p>从 300 位守护兽中遇见今天唯一回应你的伙伴，并领取一张双语幸运字条。</p>
+            </section>
+
+            <section class="fortune-gacha-layout">
+              <div class="fortune-gacha-card panel">
+                <label class="fortune-member-field">
+                  <span>今天由谁来抽取？</span>
+                  <select id="fortuneMemberSelect"></select>
+                </label>
+                <div class="gacha-scene" id="fortuneGachaStage">
+                  <span class="gacha-star star-one">✦</span>
+                  <span class="gacha-star star-two">✧</span>
+                  <span class="gacha-star star-three">✦</span>
+                  <img src="assets/fortune/gacha-machine.webp" alt="今日守护兽扭蛋机" />
+                  <div class="gacha-capsule" id="fortuneCapsule" aria-hidden="true"><i></i></div>
+                </div>
+                <button class="fortune-draw-btn" id="fortuneDrawBtn" type="button">
+                  <span>转动扭蛋机</span>
+                  <small>抽取今日守护兽</small>
+                </button>
+                <p class="fortune-rule">同一 IP 或同一昵称每天仅可抽取一次，再次进入会显示当天原结果。</p>
+              </div>
+
+              <div class="fortune-reveal-card panel" id="fortuneRevealCard">
+                <div class="fortune-awaiting" id="fortuneAwaiting">
+                  <span>?</span>
+                  <strong>守护兽正在扭蛋里等你</strong>
+                  <p>转动左侧扭蛋机，看看今天是谁回应你的召唤。</p>
+                </div>
+                <div class="guardian-reveal" id="guardianReveal" hidden>
+                  <div class="guardian-halo"></div>
+                  <img id="fortuneGuardianImage" alt="" />
+                  <p class="guardian-kicker">今日守护兽</p>
+                  <h3 id="fortuneGuardianName"></h3>
+                  <p id="fortuneGuardianPersonality"></p>
+                  <button class="fortune-pray-btn" id="fortunePrayBtn" type="button">
+                    <span>祈祷</span>
+                    <small>领取今日幸运词</small>
+                  </button>
+                </div>
+                <div class="fortune-ticket-wrap" id="fortuneTicketWrap" hidden>
+                  <div class="fortune-ticket">
+                    <span class="ticket-hole"></span>
+                    <p id="fortuneLuckyZh"></p>
+                    <i></i>
+                    <p id="fortuneLuckyEn"></p>
+                    <small>DAILY WORD · 今日仅此一签</small>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel mystic-ranking-panel fortune-mystic-panel" data-ranking-section="mysticRanking">
+              <div class="panel-head">
+                <h3><span class="panel-icon">🔮</span>玄学榜</h3>
+                <span class="subtle">今日守护兽与幸运词</span>
+              </div>
+              <div class="mystic-ranking-list" id="mysticRanking"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="activitiesView">
+          <div class="section-head">
+            <div>
+              <h3>活动列表</h3>
+              <p>创建活动、维护报名与到场、上传活动群二维码。</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="活动筛选">
+              <button class="segment" data-filter="all">全部</button>
+              <button class="segment active" data-filter="open">可报名</button>
+              <button class="segment" data-filter="fixed">固定活动</button>
+              <button class="segment" data-filter="full">已满员</button>
+              <button class="segment" data-filter="expired">已过期</button>
+              <button class="segment" data-filter="invalid">已失效</button>
+              <button class="segment" data-filter="draft">草稿</button>
+            </div>
+          </div>
+          <div class="activity-board" id="activityBoard"></div>
+        </section>
+
+        <section class="view" id="membersView">
+          <div class="section-head">
+            <div>
+              <h3>群友</h3>
+              <p>添加群友只会增量加入群友库，不会覆盖已有群友。</p>
+              <div class="member-count" id="memberCount">当前群友：0 人</div>
+            </div>
+            <button class="secondary-btn" id="addMemberBtn">添加群友</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>昵称</th>
+                  <th>标签</th>
+                  <th class="desktop-only">MBTI</th>
+                  <th class="desktop-only">星座</th>
+                  <th class="desktop-only">参加过活动</th>
+                  <th class="desktop-only">备注</th>
+                  <th class="desktop-only">创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="memberRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="zongBattleView">
+          <div class="zong-page">
+            <section class="zong-arena panel">
+              <div class="zong-title">
+                <p class="eyebrow">端午限定</p>
+                <h3>咸粽甜粽大比拼</h3>
+                <span>每位群友只有一票，投完票会显示在阵营名单里。</span>
+              </div>
+              <div class="zong-stage">
+                <div class="zong-team sweet-team">
+                  <strong>甜粽团</strong>
+                  <div class="zong-character sweet-zong" aria-hidden="true">
+                    <i></i>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="zong-beans" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="zong-team salty-team">
+                  <strong>咸粽团</strong>
+                  <div class="zong-character salty-zong" aria-hidden="true">
+                    <i></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="zong-meter" aria-label="甜粽咸粽票数进度">
+                <b id="sweetPercent">50%</b>
+                <div><i id="zongMeterFill"></i></div>
+                <b id="saltyPercent">50%</b>
+              </div>
+            </section>
+
+            <section class="zong-controls panel">
+              <div class="panel-head">
+                <h3>投出你的粽叶之力</h3>
+                <span class="subtle" id="zongTotalVotes">0 票</span>
+              </div>
+              <div class="zong-vote-form">
+                <label>
+                  选择群友
+                  <select id="zongVoterSelect"></select>
+                </label>
+                <div class="zong-choice-row">
+                  <button class="zong-choice sweet" type="button" data-zong-choice="sweet">支持甜粽</button>
+                  <button class="zong-choice salty" type="button" data-zong-choice="salty">支持咸粽</button>
+                </div>
+              </div>
+              <div class="zong-voters">
+                <div>
+                  <h4>甜粽团成员</h4>
+                  <div class="zong-voter-list" id="sweetVoters"></div>
+                </div>
+                <div>
+                  <h4>咸粽团成员</h4>
+                  <div class="zong-voter-list" id="saltyVoters"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="zong-message panel">
+              <div class="panel-head">
+                <h3>粽叶留言弹幕</h3>
+                <span class="subtle">消息会飘过战场</span>
+              </div>
+              <div class="zong-message-form">
+                <select id="zongMessageMember"></select>
+                <input id="zongMessageInput" maxlength="80" placeholder="写一句支持宣言" />
+                <button class="primary-btn" id="zongMessageBtn" type="button">发送</button>
+              </div>
+              <div class="zong-barrage" id="zongBarrage" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="groupCpView">
+          <div class="cp-page">
+            <section class="cp-hero panel">
+              <div class="cp-starfield" id="cpStarfield"></div>
+            </section>
+
+            <section class="cp-compose panel">
+              <div class="panel-head">
+                <h3>组成一个 CP</h3>
+                <span class="subtle">选择两位群友，写下 CP 名称</span>
+              </div>
+              <form class="cp-form" id="cpForm">
+                <label>
+                  CP 名称
+                  <input name="name" maxlength="24" placeholder="例如：宇宙第一默契组" required />
+                </label>
+                <label>
+                  群友 A
+                  <select name="memberA" required></select>
+                </label>
+                <label>
+                  群友 B
+                  <select name="memberB" required></select>
+                </label>
+                <button class="primary-btn" type="submit">组成 CP</button>
+              </form>
+            </section>
+
+            <section class="cp-list panel">
+              <div class="panel-head">
+                <h3>CP 档案</h3>
+                <span class="subtle" id="cpCount">0 组</span>
+              </div>
+              <div class="cp-vote-toolbar">
+                <label>
+                  投票群友
+                  <select id="cpVoterSelect"></select>
+                </label>
+                <span id="cpVoteHint">每位群友只有一票</span>
+              </div>
+              <div class="cp-card-list" id="cpCardList"></div>
+            </section>
+
+            <section class="cp-ranking panel">
+              <div class="panel-head">
+                <h3>CP投票排行榜</h3>
+                <span class="subtle" id="cpRankingCount">0 组</span>
+              </div>
+              <div class="cp-ranking-list" id="cpRankingList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="lotteryView">
+          <div class="lottery-page">
+            <section class="lottery-stage panel">
+              <div class="lottery-copy">
+                <p class="eyebrow">随机之神正在值班</p>
+                <h3>群友幸运抽奖</h3>
+                <span id="lotteryHint">选择一个或多个群友后开始抽奖。</span>
+              </div>
+              <div class="lottery-display" id="lotteryDisplay">
+                <div class="lottery-avatar" id="lotteryAvatar">奖</div>
+                <strong id="lotteryName">等待开抽</strong>
+                <div class="lottery-tags" id="lotteryTags"></div>
+              </div>
+              <div class="lottery-reel" id="lotteryReel"></div>
+            </section>
+
+            <section class="lottery-controls panel">
+              <div class="panel-head">
+                <h3>抽奖名单</h3>
+                <span class="subtle" id="lotteryCount">已选 0 人</span>
+              </div>
+              <div class="lottery-actions">
+                <button class="ghost-btn" id="lotterySelectAllBtn" type="button">全选</button>
+                <button class="ghost-btn" id="lotteryClearBtn" type="button">清空</button>
+                <button class="primary-btn" id="lotteryStartBtn" type="button">开始抽奖</button>
+              </div>
+              <div class="lottery-member-list" id="lotteryMemberList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="scoringView">
+          <div class="scoring-page">
+            <section class="score-table-hero panel">
+              <div class="score-table-felt">
+                <div class="score-pot">
+                  <span>当前牌桌</span>
+                  <strong id="scoreGameTitle">等待开桌</strong>
+                  <em id="scoreGameMeta">输入玩家数量即可开桌</em>
+                </div>
+                <div class="score-seat-ring" id="scoreSeatRing"></div>
+              </div>
+            </section>
+
+            <section class="score-setup panel">
+              <div class="panel-head">
+                <h3>开一桌</h3>
+                <span class="subtle" id="scoreSelectedCount">最多 16 位玩家</span>
+              </div>
+              <div class="score-setup-line">
+                <input id="scoreGameName" maxlength="32" placeholder="牌桌名称，例如 周五圆桌局" />
+                <input id="scorePlayerCount" type="number" min="1" max="16" value="6" placeholder="玩家数量" />
+                <button class="primary-btn" id="scoreCreateBtn" type="button">开始计分</button>
+                <button class="ghost-btn" id="scoreNextBlindBtn" type="button">下一局盲位</button>
+                <button class="ghost-btn" id="scoreResetBtn" type="button">重置本桌</button>
+              </div>
+              <div class="score-blind-hint" id="scoreBlindMeta">1号玩家为大盲位，2号玩家为小盲位。</div>
+            </section>
+
+            <section class="score-board panel">
+              <div class="panel-head">
+                <h3>计分面板</h3>
+                <span class="subtle">初始 3000 分，支持负分，最小计分单位 10 分</span>
+              </div>
+              <div class="score-player-grid" id="scorePlayerGrid"></div>
+            </section>
+
+            <section class="score-log panel">
+              <div class="panel-head">
+                <h3>计分流水</h3>
+                <span class="subtle" id="scoreLogCount">0 条</span>
+              </div>
+              <div class="score-log-list" id="scoreLogList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="foodWheelView">
+          <div class="food-wheel-page">
+            <section class="food-wheel-stage panel">
+              <div class="food-wheel-copy">
+                <p class="eyebrow">今天吃什么</p>
+                <h3>风盘</h3>
+                <span id="foodWheelHint">新增美食后，点击干饭按钮开转。</span>
+              </div>
+              <div class="food-wheel-wrap">
+                <div class="food-pointer" aria-hidden="true"></div>
+                <div class="food-wheel" id="foodWheelDisc">
+                  <div class="food-wheel-center">
+                    <strong id="foodWheelResult">开饭</strong>
+                    <span id="foodWheelResultNote">等待命运翻锅</span>
+                  </div>
+                </div>
+                <button class="primary-btn food-spin-btn" id="spinFoodBtn" type="button">干饭！</button>
+              </div>
+            </section>
+
+            <section class="food-wheel-controls panel">
+              <div class="panel-head">
+                <h3>转盘菜单</h3>
+                <span class="subtle" id="foodWheelCount">0 种</span>
+              </div>
+              <div class="food-wheel-form">
+                <select id="foodCategorySelect" required>
+                  <option value="breakfast">早餐</option>
+                  <option value="meal" selected>正餐</option>
+                  <option value="tea">下午茶</option>
+                  <option value="midnight">夜宵</option>
+                </select>
+                <input id="foodNameInput" maxlength="24" placeholder="新增美食或店家，例如：牛肉火锅" />
+                <input id="foodNoteInput" maxlength="40" placeholder="地方、口味" />
+                <button class="ghost-btn" id="addFoodBtn" type="button">加入转盘</button>
+              </div>
+              <div class="food-chip-list" id="foodChipList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="brainTeaserView">
+          <div class="brain-page">
+            <section class="brain-hero panel">
+              <span>🧠</span>
+              <div>
+                <p class="eyebrow">想歪一点才会对</p>
+                <h3>脑筋急转弯</h3>
+                <p>10 道高难度题，先自己想，再点击查看答案和解释。</p>
+              </div>
+            </section>
+            <section class="brain-board" id="brainTeaserList"></section>
+          </div>
+        </section>
+
+        <section class="view" id="templatesView">
+          <div class="section-head">
+            <div>
+              <h3>通知模板</h3>
+              <p>一键生成适合微信群发送的活动消息。</p>
+            </div>
+          </div>
+          <div class="template-layout">
+            <section class="panel">
+              <h3>选择活动</h3>
+              <select id="templateActivity"></select>
+              <div class="template-options">
+                <label><input type="checkbox" id="includeMembers" checked /> 包含已报名群友</label>
+                <label><input type="checkbox" id="includeContact" checked /> 包含发起人</label>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h3>群通知文案</h3>
+                <button class="ghost-btn" id="copyTemplateBtn">复制</button>
+              </div>
+              <textarea id="templateText" readonly></textarea>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="adminView">
+          <div class="section-head">
+            <div>
+              <h3>后台管理</h3>
+              <p>管理员登录后可以执行删除操作。</p>
+            </div>
+          </div>
+          <section class="panel admin-panel">
+            <div id="adminLoggedOut">
+              <h3>管理员登录</h3>
+              <label>
+                管理员密码
+                <input id="adminPassword" type="password" placeholder="请输入管理员密码" />
+              </label>
+              <button class="primary-btn" id="adminLoginBtn">登录</button>
+            </div>
+            <div id="adminLoggedIn" class="admin-state">
+              <h3>已进入后台管理</h3>
+              <p>现在可以执行删除操作，并管理左侧菜单显示。</p>
+              <section class="menu-settings">
+                <div>
+                  <h4>左侧菜单显示</h4>
+                  <span>取消勾选后，该菜单会对所有访问者隐藏。</span>
+                </div>
+                <div class="menu-visibility-grid" id="menuVisibilityGrid">
+                  <label><input type="checkbox" data-menu-view="dashboard" /> 统计</label>
+                  <label><input type="checkbox" data-menu-view="activities" /> 活动</label>
+                  <label><input type="checkbox" data-menu-view="members" /> 群友</label>
+                  <label><input type="checkbox" data-menu-view="lottery" /> 抽奖</label>
+                  <label><input type="checkbox" data-menu-view="scoring" /> 计分</label>
+                  <label><input type="checkbox" data-menu-view="foodWheel" /> 干饭大转盘</label>
+                  <label><input type="checkbox" data-menu-view="groupCp" /> 群CP</label>
+                  <label><input type="checkbox" data-menu-view="zongBattle" /> 端午大比拼</label>
+                  <label><input type="checkbox" data-menu-view="templates" /> 通知模板</label>
+                  <label><input type="checkbox" data-menu-view="fortune" /> 当日运势</label>
+                </div>
+                <button class="primary-btn" id="saveMenuVisibilityBtn" type="button">保存菜单设置</button>
+              </section>
+              <section class="menu-settings">
+                <div>
+                  <h4>统计排行榜显示</h4>
+                  <span>取消勾选后，对应统计区域会对所有访问者隐藏。</span>
+                </div>
+                <div class="menu-visibility-grid" id="rankingVisibilityGrid">
+                  <label><input type="checkbox" data-ranking-key="ownerRanking" /> 群之栋梁</label>
+                  <label><input type="checkbox" data-ranking-key="attendanceRanking" /> 群友参与</label>
+                  <label><input type="checkbox" data-ranking-key="pigeonRanking" /> 鸽子排行</label>
+                  <label><input type="checkbox" data-ranking-key="mbtiRanking" /> MBTI 排行</label>
+                  <label><input type="checkbox" data-ranking-key="zodiacRanking" /> 星座排行</label>
+                  <label><input type="checkbox" data-ranking-key="attendedMembers" /> 参加过活动群友</label>
+                  <label><input type="checkbox" data-ranking-key="mysticRanking" /> 玄学榜</label>
+                </div>
+                <button class="primary-btn" id="saveRankingVisibilityBtn" type="button">保存排行榜设置</button>
+              </section>
+              <section class="menu-settings fortune-assignment-settings">
+                <div>
+                  <h4>指定当日运势</h4>
+                  <span>指定某位群友在某一天必定抽中某个守护兽，指定后该守护兽当天会被预留。</span>
+                </div>
+                <div class="fortune-assignment-form">
+                  <label>
+                    日期
+                    <input id="fortuneAssignmentDate" type="date" />
+                  </label>
+                  <label>
+                    群友
+                    <select id="fortuneAssignmentMember"></select>
+                  </label>
+                  <label>
+                    守护兽
+                    <select id="fortuneAssignmentGuardian"></select>
+                  </label>
+                  <button class="primary-btn" id="saveFortuneAssignmentBtn" type="button">保存指定</button>
+                </div>
+                <div class="fortune-assignment-list" id="fortuneAssignmentList"></div>
+              </section>
+              <button class="secondary-btn" id="adminLogoutBtn">退出管理员</button>
+            </div>
+          </section>
+        </section>
+        <footer class="site-footer">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026165387号</a>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="activityDialog">
+      <form method="dialog" class="dialog-card" id="activityForm">
+        <div class="dialog-head">
+          <h3 id="activityDialogTitle">新建活动</h3>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">×</button>
+        </div>
+        <input name="id" type="hidden" />
+        <input name="qrImage" type="hidden" />
+        <div class="form-grid">
+          <label>
+            活动名称
+            <input name="title" required placeholder="如 周六羽毛球" />
+          </label>
+          <label>
+            活动类型
+            <select name="type" id="activityTypeSelect">
+              <option value="">未分类</option>
+              <option value="KTV">KTV</option>
+              <option value="干饭">干饭</option>
+              <option value="CityWalk">CityWalk</option>
+              <option value="麻将">麻将</option>
+              <option value="桌游">桌游</option>
+              <option value="露营">露营</option>
+              <option value="轰趴">轰趴</option>
+              <option value="游戏">游戏</option>
+              <option value="运动">运动</option>
+              <option value="喝酒">喝酒</option>
+              <option value="剧本杀">剧本杀</option>
+              <option value="滑雪">滑雪</option>
+              <option value="修电脑">修电脑</option>
+              <option value="密室">密室</option>
+            </select>
+          </label>
+          <label class="fixed-activity-card">
+            <input name="isFixed" id="fixedActivityInput" type="checkbox" />
+            <span class="fixed-icon" aria-hidden="true">∞</span>
+            <span class="fixed-copy">
+              <strong>固定活动</strong>
+              <em>长期开放，不填时间，不记录鸽子</em>
+            </span>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+          <label id="activityDateField">
+            日期时间
+            <input name="date" type="datetime-local" required />
+          </label>
+          <label class="location-field">
+            地点
+            <input name="location" required placeholder="活动地点" />
+          </label>
+          <div class="owner-picker-field form-field">
+            <span class="field-label">发起人 <span class="required-mark">*</span></span>
+            <input name="ownerId" id="ownerSelect" type="hidden" required />
+            <input id="ownerSearch" type="search" placeholder="搜索发起人姓名" aria-label="搜索发起人姓名" />
+            <div class="owner-picker" id="ownerPicker"></div>
+          </div>
+          <label>
+            名额
+            <input name="capacity" type="number" min="1" value="8" required />
+          </label>
+          <label>
+            状态
+            <select name="status">
+              <option value="open">可报名</option>
+              <option value="full">已满员</option>
+              <option value="expired">已过期</option>
+              <option value="draft">草稿</option>
+            </select>
+          </label>
+          <label class="wide">
+            活动群二维码图片
+            <input name="qrFile" id="qrFileInput" type="file" accept="image/*" />
+          </label>
+          <div class="wide qr-preview-wrap">
+            <img id="qrPreview" alt="活动群二维码预览" />
+            <button class="ghost-btn" id="clearQrBtn" type="button">清除二维码</button>
+          </div>
+          <div class="wide member-picker-label" id="editParticipantField">
+            报名群友
+            <input id="editParticipantSearch" type="search" placeholder="搜索报名群友姓名" aria-label="搜索报名群友姓名" />
+            <div class="quick-member-list compact-member-list" id="editParticipantList"></div>
+          </div>
+          <div class="wide member-picker-label" id="editPigeonField">
+            鸽子
+            <div class="quick-member-list compact-member-list" id="editPigeonList"></div>
+          </div>
+          <label class="wide">
+            说明
+            <textarea name="description" placeholder="费用、集合点、注意事项"></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-btn" type="button" data-close-dialog>取消</button>
+          <button class="primary-btn" type="submit">保存活动</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="participantDialog">
+      <form method="dialog" class="dialog-card compact-dialog" id="participantForm">
+        <div class="dialog-head">
+          <div>
+            <h3>选择报名群友</h3>
+            <p id="participantDialogTitle">请选择一个或多个群友</p>
+          </div>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">×</button>
+        </div>
+        <input name="activityId" type="hidden" />
+        <div class="member-picker-label">
+          <span>群友</span>
+          <input id="quickParticipantSearch" type="search" placeholder="搜索群友姓名" aria-label="搜索群友姓名" />
+          <div class="quick-member-list" id="quickParticipantList"></div>
+        </div>
+        <div class="picker-help">直接点击群友即可选中或取消；保存后会自动保留仍在报名名单里的未到场标记。</div>
+        <div class="dialog-actions">
+          <button class="secondary-btn" type="button" data-close-dialog>取消</button>
+          <button class="primary-btn" type="submit">保存群友</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="memberDetailDialog">
+      <div class="dialog-card compact-dialog">
+        <div class="dialog-head">
+          <h3>群友详情</h3>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">×</button>
+        </div>
+        <div class="member-detail" id="memberDetailContent"></div>
+      </div>
+    </dialog>
+
+    <dialog id="memberDialog">
+      <form method="dialog" class="dialog-card" id="memberForm">
+        <div class="dialog-head">
+          <h3 id="memberDialogTitle">添加群友</h3>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">×</button>
+        </div>
+        <input name="id" type="hidden" />
+        <div class="form-grid">
+          <label>
+            昵称
+            <input name="name" required placeholder="群昵称" />
+          </label>
+          <label>
+            标签
+            <input name="tags" placeholder="如 羽毛球,读书" />
+          </label>
+          <label class="admin-member-field">
+            参加过活动
+            <select name="hasParticipated">
+              <option value="false">否</option>
+              <option value="true">是</option>
+            </select>
+          </label>
+          <label class="wide">
+            头像（必填）
+            <input name="avatarFile" id="avatarFileInput" type="file" accept="image/*" aria-required="true" />
+          </label>
+          <input name="avatar" type="hidden" />
+          <div class="wide avatar-preview-wrap">
+            <img id="avatarPreview" alt="群友头像预览" />
+            <button class="ghost-btn" id="clearAvatarBtn" type="button">清除头像</button>
+          </div>
+          <label>
+            MBTI
+            <select name="mbti">
+              <option value="">未填写</option>
+              <option>INTJ</option>
+              <option>INTP</option>
+              <option>ENTJ</option>
+              <option>ENTP</option>
+              <option>INFJ</option>
+              <option>INFP</option>
+              <option>ENFJ</option>
+              <option>ENFP</option>
+              <option>ISTJ</option>
+              <option>ISFJ</option>
+              <option>ESTJ</option>
+              <option>ESFJ</option>
+              <option>ISTP</option>
+              <option>ISFP</option>
+              <option>ESTP</option>
+              <option>ESFP</option>
+            </select>
+          </label>
+          <label>
+            星座
+            <select name="zodiac">
+              <option value="">未填写</option>
+              <option>白羊座</option>
+              <option>金牛座</option>
+              <option>双子座</option>
+              <option>巨蟹座</option>
+              <option>狮子座</option>
+              <option>处女座</option>
+              <option>天秤座</option>
+              <option>天蝎座</option>
+              <option>射手座</option>
+              <option>摩羯座</option>
+              <option>水瓶座</option>
+              <option>双鱼座</option>
+            </select>
+          </label>
+          <label class="wide">
+            备注
+            <textarea name="note" placeholder="偏好、联系方式等"></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-btn" type="button" data-close-dialog>取消</button>
+          <button class="primary-btn" type="submit">保存群友</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="qrLightboxDialog" class="qr-lightbox-dialog">
+      <div class="dialog-card qr-lightbox-card">
+        <div class="dialog-head">
+          <h3 id="qrLightboxTitle">活动群二维码</h3>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">×</button>
+        </div>
+        <img id="qrLightboxImage" alt="活动群二维码大图" />
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+      <div class="loading-card">
+        <span class="loading-face">管</span>
+        <strong>正在处理</strong>
+        <em>请稍等，不要重复点击</em>
+      </div>
+    </div>
+    <script src="guardian-data.js?v=20260823-shared-139"></script>
+    <script src="app.js?v=20261214-remove-blue"></script>
+  </body>
+</html>
+
+
+
+

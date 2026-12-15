@@ -1,0 +1,27 @@
+.filters {
+  padding: 8rpx 0 4rpx;
+}
+
+.activity-card .card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.activity-card .title {
+  font-size: 32rpx;
+  font-weight: 800;
+  flex: 1;
+}
+
+.meta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.meta.subtle {
+  font-size: 22rpx;
+}

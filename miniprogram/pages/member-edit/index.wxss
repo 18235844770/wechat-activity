@@ -1,0 +1,27 @@
+.avatar-btn {
+  padding: 0;
+  margin: 0 auto 24rpx;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 28rpx;
+  border: 6rpx solid var(--line);
+  display: block;
+}
+
+.avatar.placeholder,
+.member-avatar.placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto;
+  font-size: 28rpx;
+}

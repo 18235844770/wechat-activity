@@ -1,0 +1,48 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0 16rpx;
+}
+
+.count {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.member-avatar-img {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  border: 4rpx solid var(--line);
+  flex-shrink: 0;
+}
+
+.chip-cloud.inline {
+  margin-top: 8rpx;
+}
+
+.chip.sm {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+}
+
+.info .name {
+  font-size: 30rpx;
+  font-weight: 800;
+  display: block;
+}
+
+.meta {
+  font-size: 22rpx;
+  color: var(--muted);
+  display: block;
+  margin-top: 6rpx;
+}

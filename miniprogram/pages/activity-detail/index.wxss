@@ -1,0 +1,32 @@
+.title {
+  font-size: 36rpx;
+  font-weight: 900;
+  display: block;
+}
+
+.line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.desc {
+  display: block;
+  margin: 24rpx 0;
+  line-height: 1.6;
+}
+
+.qr {
+  width: 100%;
+  margin: 16rpx 0;
+  border: 4rpx solid var(--line);
+  border-radius: 24rpx;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}

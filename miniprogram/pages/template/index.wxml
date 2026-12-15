@@ -1,0 +1,10 @@
+<view class="page-shell">
+<view class="panel">
+  <checkbox-group bindchange="onOptions">
+    <label class="opt"><checkbox value="members" checked="{{includeMembers}}" />含报名名单</label>
+    <label class="opt"><checkbox value="contact" checked="{{includeContact}}" />含发起人</label>
+  </checkbox-group>
+  <textarea class="textarea-field" value="{{text}}" disabled />
+  <button class="btn-primary" bindtap="copy">复制到剪贴板</button>
+</view>
+</view>

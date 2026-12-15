@@ -1,0 +1,14 @@
+.ok {
+  display: block;
+  font-weight: 900;
+  font-size: 32rpx;
+  margin-bottom: 12rpx;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+}

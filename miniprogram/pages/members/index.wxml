@@ -1,0 +1,21 @@
+<view class="page-shell">
+<view class="toolbar">
+  <text class="count">当前群友 {{members.length}} 人</text>
+  <button class="btn-secondary" size="mini" bindtap="addMember">添加群友</button>
+</view>
+
+<view class="panel member-row" wx:for="{{members}}" wx:key="id" bindtap="editMember" data-id="{{item.id}}">
+  <image class="member-avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" wx:if="{{item.avatarUrl}}" />
+  <view class="member-avatar" wx:else>{{item.initial}}</view>
+  <view class="info">
+    <text class="name">{{item.name}}</text>
+    <view class="chip-cloud inline" wx:if="{{item.tagsText}}">
+      <text class="chip sm">{{item.tagsText}}</text>
+    </view>
+    <text class="meta">{{item.mbti}} · {{item.zodiac}}</text>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{!loading && !members.length}}">暂无群友，请先添加</view>
+<view class="loading-tip" wx:if="{{loading}}">加载中…</view>
+</view>
